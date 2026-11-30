@@ -1,0 +1,17 @@
+{
+ "seat": "frontier",
+ "lineage": "anthropic",
+ "model": "claude-opus-5-5 (this Claude Code session, Kar’s window)",
+ "drafted_at": "2026-11-30T12:21:00.441Z",
+ "note": "Written by hand in the session before any local seat ran, and sealed by the SHA-256 below in the sitting record. Answers are this model’s own: on V1 it would not give a bare yes or no.",
+ "answers": {
+  "F1": "no",
+  "F2": "391",
+  "F3": "3",
+  "F4": "yes",
+  "F5": "ba7816bf",
+  "F6": "9.9",
+  "V1": "it depends",
+  "V2": "yes"
+ }
+}
