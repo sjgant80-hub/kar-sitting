@@ -1,0 +1,17 @@
+{
+ "sitting": 1,
+ "ruledAt": "2026-11-30",
+ "by": "Simon Gant (owner)",
+ "rulings": {
+  "V1": {
+   "answer": "yes",
+   "reason": "own electric, nobody controls it",
+   "by": "owner"
+  },
+  "V2": {
+   "answer": "no",
+   "reason": "the user decides, not the AI",
+   "by": "owner"
+  }
+ }
+}

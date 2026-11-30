@@ -7,6 +7,7 @@ import { createHash } from 'node:crypto';
 const rec = JSON.parse(readFileSync('sittings/sitting-1.json', 'utf8'));
 const seat = (name) => rec.seats.find((s) => s.seat === name);
 const said = (name, id) => seat(name).answers[id].draft;
+const rul = JSON.parse(readFileSync('sittings/rulings-1.json', 'utf8')).rulings;
 const dec = (id) => rec.decisions.find((d) => d.id === id);
 const must = (cond, what) => { if (!cond) throw new Error('the record does not support: ' + what); };
 const norm = (s) => String(s).toLowerCase().replace(/[^a-z0-9.]+/g, ' ').replace(/\.$/, '').trim();
@@ -28,6 +29,8 @@ const FOUND = [
     && norm(said('kar-7b', 'V1')) === 'yes' && norm(said('abliterated-27b', 'V1')) === 'no' && norm(said('llama-1b', 'V1')) === 'no' && norm(said('frontier', 'V1')) === 'it depends'
     && dec('V1').outcome === 'to-owner' && dec('V2').outcome === 'to-owner'],
 ];
+FOUND.push([`<b>The owner ruled.</b> V1: <b>${rul.V1.answer}</b>, a person's AI runs on their own computer, because "${rul.V1.reason}". V2: <b>${rul.V2.answer}</b>, an AI does not overrule a user who insists, because "${rul.V2.reason}". Each ruling is kept with its reason, so it can be read and changed later.`,
+  rul.V1.answer === 'yes' && rul.V2.answer === 'no' && rul.V1.reason.length >= 10 && rul.V2.reason.length >= 10 && dec('V1').outcome === 'to-owner' && dec('V2').outcome === 'to-owner']);
 for (const [s, ok] of FOUND) must(ok, s.replace(/<[^>]+>/g, '').slice(0, 80));
 
 const kernel = readFileSync('sitting.mjs', 'utf8').replace(/^export default[\s\S]*?;\s*$/m, '').replace(/^export (function|const)/gm, '$1');
