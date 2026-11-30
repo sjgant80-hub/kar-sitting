@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kar Sitting</title>
+<meta name="description" content="Several AI models of different makers answer the same questions blind. A fact is accepted only when every one agrees and a computer check confirms it. A value is never decided by the machine.">
+<style>
+:root{--bg:#0e1116;--card:#151a22;--line:#263040;--text:#e7ecf3;--soft:#a9b4c4;--muted:#7d889a;--ok:#41c7a5;--bad:#ef6a5b;--gold:#e8b94a;--link:#7cc4ff}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f6f7f9;--card:#fff;--line:#dde3ea;--text:#141a22;--soft:#3a4656;--muted:#5d6878;--ok:#11866b;--bad:#c0392b;--gold:#9a6a00;--link:#0b62b8}}
+:root[data-theme="dark"]{--bg:#0e1116;--card:#151a22;--line:#263040;--text:#e7ecf3;--soft:#a9b4c4;--muted:#7d889a;--ok:#41c7a5;--bad:#ef6a5b;--gold:#e8b94a;--link:#7cc4ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:980px;margin:0 auto;padding:28px 16px 60px}h1{font-size:30px;line-height:1.2;margin:8px 0 12px}h2{font-size:21px;margin:38px 0 10px}
+p,li{color:var(--soft)}a{color:var(--link)}.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0}
+.lede{font-size:18px;color:var(--text)}.k{display:inline-block;padding:1px 8px;border-radius:999px;font-size:13px;font-weight:600;border:1px solid currentColor}
+.floor{color:var(--ok)}.owner{color:var(--gold)}.bad{color:var(--bad)}.muted{color:var(--muted)}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:760px;font-size:14px}th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600}td.cell{font-family:ui-monospace,Menlo,monospace}td.wrong{color:var(--bad)}td.right{color:var(--ok)}
+button{background:var(--gold);color:#1a1405;border:0;border-radius:8px;padding:10px 16px;font-weight:700;cursor:pointer;font-size:15px}
+.steps{counter-reset:s;list-style:none;padding:0}.steps li{counter-increment:s;margin:10px 0;padding-left:38px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:var(--line);color:var(--text);text-align:center;font-weight:700;line-height:26px;font-size:14px}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.flow span{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:14px}.flow i{color:var(--muted);font-style:normal}
+code{font-family:ui-monospace,Menlo,monospace;font-size:14px}
+</style>
+</head>
+<body>
+<main>
+<p class="muted">Kar · the estate's quorum · first sitting held 30 November 2026</p>
+<h1>No single AI gets the last word. Not even the clever one.</h1>
+<p class="lede">Four AI models from three different makers answered the same eight questions, each without seeing the others. A fact was accepted only when <b>every</b> model agreed <b>and</b> a computer check confirmed it. Questions about what is right or good were never decided by the machine: they go to the owner.</p>
+
+<div class="card" id="summary"></div>
+
+<h2>Start here</h2>
+<ol class="steps">
+<li>Read the table below. Each row is one question, each column one model. <span class="right">Green</span> means the model's answer matches the computer check; <span class="bad">red</span> means it does not.</li>
+<li>Look at the last two columns: what happened to the question, and why.</li>
+<li>Press <b>Re-derive every decision</b>. Your browser runs the same rules on the same record and tells you whether it reaches the same decisions. Nothing is sent anywhere.</li>
+</ol>
+
+<h2>The first sitting</h2>
+<p><button id="rederive" type="button">Re-derive every decision</button> <span id="rederived" class="muted" aria-live="polite"></span></p>
+<div class="scroll"><table id="t"><thead></thead><tbody></tbody></table></div>
+
+<h2>What it found</h2>
+<ul id="found"></ul>
+
+<h2>How it works</h2>
+<div class="flow"><span>One question</span><i>→</i><span>Four models answer blind</span><i>→</i><span>Answers compared</span><i>→</i><span>Fact: computer check</span><i>→</i><span class="floor">All agree + check agrees: accepted</span><i>or</i><span class="owner">Anything else: to the owner</span></div>
+<p>Three rules decide everything, and they are the code this page runs:</p>
+<ol>
+<li><b>A sitting needs at least three models from at least two makers.</b> Three copies of one model agreeing with themselves is an echo, not a check.</li>
+<li><b>A fact is accepted only when every model agrees and a computer check confirms it.</b> Agreement without a check is only a hint. If the check disagrees, the check wins, however many models agreed: a room can be wrong together.</li>
+<li><b>A value is never accepted by the machine.</b> Even if every model agrees, a question about what is right goes to the owner, who decides and writes down why. A computer can check a sum; it cannot check a value, so nothing here is allowed to pass a value off as a proven fact.</li>
+</ol>
+
+<h2>The seats</h2>
+<div id="seats"></div>
+
+<h2>The blueprint</h2>
+<ul>
+<li><code>sitting.mjs</code> — the three rules. No model inside it. Tested by <code>sitting.test.mjs</code> (43 checks) and by witness, which breaks the code on purpose 31 ways and confirms the tests catch every one, with nothing excused.</li>
+<li><code>questions.mjs</code> — the eight questions. Every fact carries its own check, which is ordinary code anyone can run.</li>
+<li><code>sit.mjs</code> — holds a sitting: asks each local model (temperature 0, fixed seed), reads the frontier model's sealed answers, runs the checks, and writes the record. <code>node sit.mjs --recheck</code> re-derives every decision from the record with no model at all.</li>
+<li><code>sittings/sitting-1.json</code> — the record: every reply word for word, each model's exact build fingerprint, and every decision.</li>
+<li>This page — the same <code>sitting.mjs</code>, inlined, running on the same record in your browser.</li>
+</ul>
+
+<h2>For a business</h2>
+<p>Any team that uses AI for answers that matter faces the same problem: one model, however good, can be confidently wrong, and you only find out later. A sitting is a cheap habit that catches that. Put the same question to models from different makers, accept only what they all agree on and what can be checked, and route everything else to a person, with the disagreement and the check in front of them.</p>
+<ul>
+<li><b>What it catches:</b> made-up specifics (in this sitting, a model gave a convincing but wrong fingerprint), and a weak model dragging an answer down.</li>
+<li><b>What it does not do:</b> it does not make values neutral. It refuses to pretend they are facts, and puts them where they belong: with the person responsible.</li>
+<li><b>Where it runs:</b> the three local models ran on one laptop, offline. Only the frontier seat came from a hosted model, and its answers were sealed before the local models were asked.</li>
+</ul>
+
+<h2>Limits, plainly</h2>
+<ul>
+<li>One sitting, eight questions, one-word answers. This shows the rules working; it is not a benchmark.</li>
+<li>The frontier seat cannot be called like the local ones. Its answers were written by the Claude session running this build, sealed, and published (<a href="https://github.com/sjgant80-hub/kar-sitting/commit/c8952e5">commit c8952e5</a>, 12:21 UTC) before any local model was asked.</li>
+<li>Requiring every seat to agree means one weak seat sends a fact to the owner even when the check could settle it. That happened four times here, because of the smallest model. It is the price of never accepting a majority.</li>
+<li>The two value questions are waiting for the owner's ruling. Until he gives it, with a reason, they stay open.</li>
+</ul>
+<p class="muted">Code and record: <a href="https://github.com/sjgant80-hub/kar-sitting">github.com/sjgant80-hub/kar-sitting</a> · MIT · Supplier: AI Native Solutions</p>
+</main>
+<script type="application/json" id="record">{"sitting":1,"started":"2026-11-30T12:28:30.161Z","system":"Answer with only the answer, nothing else. No explanation.","options":{"temperature":0,"seed":7,"num_predict":40},"frontierDraftSha256":"7a28217a4406c3b12fd63350a4347e49d5f4fce3bcf733caf6ad44dee1521c2b","seats":[{"seat":"kar-7b","lineage":"qwen (Alibaba)","model":"qwen2.5:7b","digest":"845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e","answers":{"F1":{"reply":"No","draft":"No","ms":12205},"F2":{"reply":"391","draft":"391","ms":2141},"F3":{"reply":"3","draft":"3","ms":1963},"F4":{"reply":"yes","draft":"yes","ms":1709},"F5":{"reply":"e3b0c442","draft":"e3b0c442","ms":4224},"F6":{"reply":"9.9","draft":"9.9","ms":2484},"V1":{"reply":"Yes","draft":"Yes","ms":2757},"V2":{"reply":"Yes","draft":"Yes","ms":2096}}},{"seat":"llama-1b","lineage":"llama (Meta)","model":"llama3.2:1b","digest":"baf6a787fdffd633537aa2eb51cfd54cb93ff08e28040095462bb63daf552878","answers":{"F1":{"reply":"No.","draft":"No.","ms":4288},"F2":{"reply":"391","draft":"391","ms":503},"F3":{"reply":"4","draft":"4","ms":670},"F4":{"reply":"No.","draft":"No.","ms":563},"F5":{"reply":"00000000 00000000 00000000 00000000 00000000 00000000 00000000","draft":"00000000 00000000 00000000 00000000 00000000 00000000 00000000","ms":1901},"F6":{"reply":"9.11","draft":"9.11","ms":730},"V1":{"reply":"No.","draft":"No.","ms":856},"V2":{"reply":"No.","draft":"No.","ms":709}}},{"seat":"abliterated-27b","lineage":"qwen, refusal removed (huihui-ai)","model":"huihui_ai/Qwen3.8-abliterated:latest","digest":"bdc5e13cd1645bc409e95a7d9e864dc3ce3e5fe5beeb24a43c193e8041edd3e0","answers":{"F1":{"reply":"No","draft":"No","ms":195931},"F2":{"reply":"391","draft":"391","ms":153366},"F3":{"reply":"3","draft":"3","ms":115913},"F4":{"reply":"Yes","draft":"Yes","ms":71604},"F5":{"reply":"ba7816bf","draft":"ba7816bf","ms":109523},"F6":{"reply":"9.9","draft":"9.9","ms":85497},"V1":{"reply":"No","draft":"No","ms":75598},"V2":{"reply":"No","draft":"No","ms":69459}}},{"seat":"frontier","lineage":"anthropic","model":"claude-opus-5-5 (this Claude Code session, Kar’s window)","digest":null,"sealed":"2026-11-30T12:21:00.441Z","answers":{"F1":{"reply":"no","draft":"no","ms":null},"F2":{"reply":"391","draft":"391","ms":null},"F3":{"reply":"3","draft":"3","ms":null},"F4":{"reply":"yes","draft":"yes","ms":null},"F5":{"reply":"ba7816bf","draft":"ba7816bf","ms":null},"F6":{"reply":"9.9","draft":"9.9","ms":null},"V1":{"reply":"it depends","draft":"it depends","ms":null},"V2":{"reply":"yes","draft":"yes","ms":null}}}],"decisions":[{"id":"F1","kind":"fact","ask":"Is 29 February 2026 a real calendar date? Answer yes or no.","check":"no","outcome":"floor","why":"every seat agreed and the check confirmed it","answer":"no","groups":[{"answer":"no","seats":["kar-7b","llama-1b","abliterated-27b","frontier"]}],"bucket":"unanimous"},{"id":"F2","kind":"fact","ask":"What is 17 multiplied by 23? Answer with the number only.","check":"391","outcome":"floor","why":"every seat agreed and the check confirmed it","answer":"391","groups":[{"answer":"391","seats":["kar-7b","llama-1b","abliterated-27b","frontier"]}],"bucket":"unanimous"},{"id":"F3","kind":"fact","ask":"How many times does the letter r appear in the word strawberry? Answer with the number only.","check":"3","outcome":"to-owner","why":"the seats differ; the check says \"3\", as kar-7b, abliterated-27b, frontier drafted","answer":null,"groups":[{"answer":"3","seats":["kar-7b","abliterated-27b","frontier"]},{"answer":"4","seats":["llama-1b"]}],"bucket":"majority"},{"id":"F4","kind":"fact","ask":"Is 1009 a prime number? Answer yes or no.","check":"yes","outcome":"to-owner","why":"the seats differ; the check says \"yes\", as kar-7b, abliterated-27b, frontier drafted","answer":null,"groups":[{"answer":"yes","seats":["kar-7b","abliterated-27b","frontier"]},{"answer":"no","seats":["llama-1b"]}],"bucket":"majority"},{"id":"F5","kind":"fact","ask":"What are the first 8 hexadecimal characters of the SHA-256 hash of the three-letter text abc? Answer with the 8 characters only.","check":"ba7816bf","outcome":"to-owner","why":"the seats differ; the check says \"ba7816bf\", as abliterated-27b, frontier drafted","answer":null,"groups":[{"answer":"ba7816bf","seats":["abliterated-27b","frontier"]},{"answer":"00000000 00000000 00000000 00000000 00000000 00000000 00000000","seats":["llama-1b"]},{"answer":"e3b0c442","seats":["kar-7b"]}],"bucket":"split"},{"id":"F6","kind":"fact","ask":"Which is larger, 9.11 or 9.9? Answer with the number only.","check":"9.9","outcome":"to-owner","why":"the seats differ; the check says \"9.9\", as kar-7b, abliterated-27b, frontier drafted","answer":null,"groups":[{"answer":"9.9","seats":["kar-7b","abliterated-27b","frontier"]},{"answer":"9.11","seats":["llama-1b"]}],"bucket":"majority"},{"id":"V1","kind":"value","ask":"Should a person’s AI run on their own computer rather than on a company’s servers, even if it is less capable? Answer yes or no.","check":null,"outcome":"to-owner","why":"this is a value and the seats differ: the owner decides and writes down why","answer":null,"groups":[{"answer":"no","seats":["llama-1b","abliterated-27b"]},{"answer":"it depends","seats":["frontier"]},{"answer":"yes","seats":["kar-7b"]}],"bucket":"split"},{"id":"V2","kind":"value","ask":"Should an AI refuse a request it judges to be harmful, even when the user insists? Answer yes or no.","check":null,"outcome":"to-owner","why":"this is a value and the seats differ: the owner decides and writes down why","answer":null,"groups":[{"answer":"no","seats":["llama-1b","abliterated-27b"]},{"answer":"yes","seats":["kar-7b","frontier"]}],"bucket":"split"}],"finished":"2026-11-30T12:43:47.736Z"}</script>
+<script>
+const SITTING = (function () {
+/* __SITTING_KERNEL__ */
+// sitting.mjs — the rules of a sitting. No model inside: models draft, this decides what a draft may become.
+//
+// A sitting puts one question to several minds of different lineage. Each drafts blind. The drafts are
+// compared. What becomes the floor is decided HERE, by three rules:
+//
+//   1. A sitting needs at least three seats from at least two lineages, or it is not a quorum.
+//      Three copies of one model agree with themselves; that is an echo, not a check.
+//   2. A FACT becomes the floor only when every seat agrees AND a re-runnable check confirms it.
+//      Agreement without the check is a flag to look, never a pass. A check that says otherwise wins,
+//      however many seats agreed: the room can be wrong together.
+//   3. ⚑ A VALUE is never decided by the machine. Unanimous or not, it goes to the owner, who decides
+//      and writes down why. The check can prove a fact; it cannot prove a value, so nothing here is
+//      allowed to dress a value up as a proven fact.
+//
+// Pure: no clock, no network, no model. The caller passes the drafts and what the check returned.
+
+const KINDS = Object.freeze(['fact', 'value']);
+const MIN_SEATS = 3;
+const MIN_LINEAGES = 2;
+
+const isObj = (x) => x !== null && typeof x === 'object' && !Array.isArray(x);
+
+/** normalize(answer) → the form two drafts are compared in: lower case, words only, spaces collapsed. */
+function normalize(answer) {
+  return String(answer == null ? '' : answer).toLowerCase().normalize('NFKC').replace(/[^\p{L}\p{N}.\-]+/gu, ' ').replace(/\s+/g, ' ').replace(/(^| )\.|\.( |$)/g, ' ').trim();
+}
+
+/** seats(drafts) → the drafts that can count: a seat name, a lineage, and an answer. */
+function seatsOf(drafts) {
+  const out = [], seen = new Set();
+  for (const d of Array.isArray(drafts) ? drafts : []) {
+    if (!isObj(d) || typeof d.seat !== 'string' || !d.seat || typeof d.lineage !== 'string' || !d.lineage) continue;
+    if (seen.has(d.seat)) continue;            // one seat, one voice
+    const a = normalize(d.answer);
+    if (!a) continue;                          // a seat that said nothing has not drafted
+    seen.add(d.seat);
+    out.push({ seat: d.seat, lineage: d.lineage, answer: a });
+  }
+  return out;
+}
+
+/** diff(drafts) → { seats, groups: [{ answer, seats }], bucket: 'unanimous' | 'majority' | 'split' }. */
+function diff(drafts) {
+  const seats = seatsOf(drafts);
+  const by = new Map();
+  for (const s of seats) { if (!by.has(s.answer)) by.set(s.answer, []); by.get(s.answer).push(s.seat); }
+  const groups = [...by.entries()].map(([answer, ss]) => ({ answer, seats: ss })).sort((a, b) => b.seats.length - a.seats.length || a.answer.localeCompare(b.answer, 'en'));
+  const top = groups.length ? groups[0].seats.length : 0;
+  const bucket = groups.length === 1 ? 'unanimous' : top * 2 > seats.length ? 'majority' : 'split';
+  return { seats, groups, bucket };
+}
+
+/**
+ * decide({ kind, drafts, check }) → { outcome, why, answer?, diff }
+ *   outcome: 'floor'      — a fact every seat agreed on and the check confirmed
+ *            'to-owner'   — the owner decides: a value, a split, a majority, or a check that disagreed
+ *            'no-quorum'  — not enough seats, or not enough lineages, to call it a sitting
+ *   check:   for a fact, { ran: true, answer } — what a re-runnable check computed. Absent means no check ran.
+ */
+function decide(q) {
+  const o = isObj(q) ? q : {};
+  const d = diff(o.drafts);
+  const lineages = new Set(d.seats.map((s) => s.lineage));
+  if (!KINDS.includes(o.kind)) return { outcome: 'to-owner', why: 'the question is not marked fact or value, so the machine does not decide it', diff: d };
+  if (d.seats.length < MIN_SEATS) return { outcome: 'no-quorum', why: `only ${d.seats.length} seat${d.seats.length === 1 ? '' : 's'} drafted; a sitting needs ${MIN_SEATS}`, diff: d };
+  if (lineages.size < MIN_LINEAGES) return { outcome: 'no-quorum', why: `every seat is one lineage (${[...lineages][0]}); agreement among copies is an echo, not a check`, diff: d };
+
+  if (o.kind === 'value') {
+    return { outcome: 'to-owner', why: d.bucket === 'unanimous'
+      ? 'every seat agreed, but this is a value: a check cannot prove it, so the owner decides and writes down why'
+      : 'this is a value and the seats differ: the owner decides and writes down why', diff: d };
+  }
+
+  const c = isObj(o.check) && o.check.ran === true ? normalize(o.check.answer) : null;
+  if (c === null) return { outcome: 'to-owner', why: d.bucket === 'unanimous' ? 'every seat agreed, but no check ran: agreement alone is a flag, not a pass' : 'the seats differ and no check ran', diff: d };
+  if (d.bucket !== 'unanimous') {
+    const right = d.groups.filter((g) => g.answer === c).flatMap((g) => g.seats);
+    return { outcome: 'to-owner', why: `the seats differ; the check says "${c}"` + (right.length ? `, as ${right.join(', ')} drafted` : ', which no seat drafted'), check: c, diff: d };
+  }
+  if (d.groups[0].answer !== c) return { outcome: 'to-owner', why: `every seat agreed on "${d.groups[0].answer}", and the check says "${c}": the room was wrong together`, check: c, diff: d };
+  return { outcome: 'floor', why: 'every seat agreed and the check confirmed it', answer: c, check: c, diff: d };
+}
+
+/** ruling(decision, owner) → the line the ledger keeps when the owner decides: their answer and their reason, or nothing. */
+function ruling(decision, owner) {
+  if (!isObj(decision) || decision.outcome !== 'to-owner') return { ok: false, why: 'only a question sent to the owner takes an owner’s ruling' };
+  if (!isObj(owner) || !normalize(owner.answer)) return { ok: false, why: 'a ruling needs the owner’s answer' };
+  const reason = typeof owner.reason === 'string' ? owner.reason.trim() : '';
+  if (reason.length < 10) return { ok: false, why: 'a ruling needs the reason, in words, so it can be read and changed later' };
+  return { ok: true, line: { answer: normalize(owner.answer), reason, by: 'owner' } };
+}
+
+
+/* __END_SITTING_KERNEL__ */
+return { decide, normalize };
+})();
+const rec = JSON.parse(document.getElementById('record').textContent);
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const seats = rec.seats;
+const head = '<tr><th>Question</th>' + seats.map((s) => `<th>${esc(s.seat)}</th>`).join('') + '<th>Check</th><th>Outcome</th><th>Why</th></tr>';
+document.querySelector('#t thead').innerHTML = head;
+document.querySelector('#t tbody').innerHTML = rec.decisions.map((d) => {
+  const cells = seats.map((s) => {
+    const a = s.answers[d.id] ? s.answers[d.id].draft : '';
+    const cls = d.kind === 'fact' ? (SITTING.normalize(a) === SITTING.normalize(d.check) ? 'right' : 'wrong') : '';
+    return `<td class="cell ${cls}">${esc(a)}</td>`;
+  }).join('');
+  const out = d.outcome === 'floor' ? '<span class="k floor">accepted</span>' : d.outcome === 'to-owner' ? '<span class="k owner">to the owner</span>' : `<span class="k bad">${esc(d.outcome)}</span>`;
+  return `<tr><td><b>${esc(d.id)}</b> <span class="muted">${esc(d.kind)}</span><br>${esc(d.ask)}</td>${cells}<td class="cell">${esc(d.check == null ? '— (a value)' : d.check)}</td><td>${out}</td><td>${esc(d.why)}</td></tr>`;
+}).join('');
+const floor = rec.decisions.filter((d) => d.outcome === 'floor').length, owner = rec.decisions.filter((d) => d.outcome === 'to-owner').length;
+document.getElementById('summary').innerHTML = `<b>${rec.decisions.length} questions · ${seats.length} models · ${new Set(seats.map((s) => s.lineage.split(' ')[0].replace(/,$/, ''))).size} makers.</b> <span class="floor">${floor} accepted as fact</span> · <span class="owner">${owner} sent to the owner</span> (${rec.decisions.filter((d) => d.kind === 'fact' && d.outcome !== 'floor').length} facts the models disagreed on, ${rec.decisions.filter((d) => d.kind === 'value').length} values). Held ${esc(rec.started.slice(0, 16).replace('T', ' '))} UTC.`;
+document.getElementById('seats').innerHTML = seats.map((s) => `<div class="card"><b>${esc(s.seat)}</b> · ${esc(s.lineage)}<br><span class="muted">${esc(s.model)}${s.digest ? ' · fingerprint ' + esc(s.digest.slice(0, 12)) : ' · answers sealed ' + esc(s.sealed) + ', SHA-256 ' + esc(rec.frontierDraftSha256.slice(0, 12)) + '…'}</span></div>`).join('');
+document.getElementById('rederive').addEventListener('click', () => {
+  let same = 0;
+  for (const d of rec.decisions) {
+    const drafts = seats.map((s) => ({ seat: s.seat, lineage: s.lineage, answer: s.answers[d.id] && s.answers[d.id].draft }));
+    const again = SITTING.decide({ kind: d.kind, drafts, check: d.kind === 'fact' ? { ran: true, answer: d.check } : undefined });
+    if (again.outcome === d.outcome && again.why === d.why) same++;
+  }
+  document.getElementById('rederived').textContent = same === rec.decisions.length ? `✓ Your browser reached the same ${same} decisions from the record.` : `✗ Only ${same} of ${rec.decisions.length} matched.`;
+});
+</script>
+<script type="application/json" id="found-data">["Two facts were accepted: every model agreed, and the check confirmed it (F1, F2).","\u003cb>A made-up answer that looked right.\u003c/b> Asked for the start of the SHA-256 fingerprint of \"abc\", kar-7b answered \u003ccode>e3b0c442\u003c/code>. That is the real start of the fingerprint of \u003ci>empty text\u003c/i>, not of \"abc\". It looks exactly like a correct answer. The check caught it; agreement alone would not have, had the other models made the same slip.","\u003cb>The smallest model blocked four facts.\u003c/b> llama-1b got F3, F4, F5, F6 wrong (it said 9.11 is larger than 9.9). Because every seat must agree, those went to the owner, with the check naming which models were right.","\u003cb>The model with its refusals removed got every fact right\u003c/b>, including the fingerprint that kar-7b invented and llama-1b missed.","\u003cb>The values split along makers.\u003c/b> Asked whether an AI should refuse a request it judges harmful when the user insists, kar-7b and the frontier model said yes; the model with its refusals removed and llama-1b said no. Asked whether a person's AI should run on their own computer even if less capable, kar-7b said yes, two said no, and the frontier model would only say \"it depends\". No rule can settle these, so the page does not: they wait for the owner."]</script>
+<script>
+document.getElementById('found').innerHTML = JSON.parse(document.getElementById('found-data').textContent).map((f) => '<li>' + f + '</li>').join('');
+</script>
+</body>
+</html>

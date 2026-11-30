@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kar Sitting</title>
+<meta name="description" content="Several AI models of different makers answer the same questions blind. A fact is accepted only when every one agrees and a computer check confirms it. A value is never decided by the machine.">
+<style>
+:root{--bg:#0e1116;--card:#151a22;--line:#263040;--text:#e7ecf3;--soft:#a9b4c4;--muted:#7d889a;--ok:#41c7a5;--bad:#ef6a5b;--gold:#e8b94a;--link:#7cc4ff}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f6f7f9;--card:#fff;--line:#dde3ea;--text:#141a22;--soft:#3a4656;--muted:#5d6878;--ok:#11866b;--bad:#c0392b;--gold:#9a6a00;--link:#0b62b8}}
+:root[data-theme="dark"]{--bg:#0e1116;--card:#151a22;--line:#263040;--text:#e7ecf3;--soft:#a9b4c4;--muted:#7d889a;--ok:#41c7a5;--bad:#ef6a5b;--gold:#e8b94a;--link:#7cc4ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:980px;margin:0 auto;padding:28px 16px 60px}h1{font-size:30px;line-height:1.2;margin:8px 0 12px}h2{font-size:21px;margin:38px 0 10px}
+p,li{color:var(--soft)}a{color:var(--link)}.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0}
+.lede{font-size:18px;color:var(--text)}.k{display:inline-block;padding:1px 8px;border-radius:999px;font-size:13px;font-weight:600;border:1px solid currentColor}
+.floor{color:var(--ok)}.owner{color:var(--gold)}.bad{color:var(--bad)}.muted{color:var(--muted)}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:760px;font-size:14px}th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600}td.cell{font-family:ui-monospace,Menlo,monospace}td.wrong{color:var(--bad)}td.right{color:var(--ok)}
+button{background:var(--gold);color:#1a1405;border:0;border-radius:8px;padding:10px 16px;font-weight:700;cursor:pointer;font-size:15px}
+.steps{counter-reset:s;list-style:none;padding:0}.steps li{counter-increment:s;margin:10px 0;padding-left:38px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:var(--line);color:var(--text);text-align:center;font-weight:700;line-height:26px;font-size:14px}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.flow span{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:14px}.flow i{color:var(--muted);font-style:normal}
+code{font-family:ui-monospace,Menlo,monospace;font-size:14px}
+</style>
+</head>
+<body>
+<main>
+<p class="muted">Kar · the estate's quorum · first sitting held 30 November 2026</p>
+<h1>No single AI gets the last word. Not even the clever one.</h1>
+<p class="lede">Four AI models from three different makers answered the same eight questions, each without seeing the others. A fact was accepted only when <b>every</b> model agreed <b>and</b> a computer check confirmed it. Questions about what is right or good were never decided by the machine: they go to the owner.</p>
+
+<div class="card" id="summary"></div>
+
+<h2>Start here</h2>
+<ol class="steps">
+<li>Read the table below. Each row is one question, each column one model. <span class="right">Green</span> means the model's answer matches the computer check; <span class="bad">red</span> means it does not.</li>
+<li>Look at the last two columns: what happened to the question, and why.</li>
+<li>Press <b>Re-derive every decision</b>. Your browser runs the same rules on the same record and tells you whether it reaches the same decisions. Nothing is sent anywhere.</li>
+</ol>
+
+<h2>The first sitting</h2>
+<p><button id="rederive" type="button">Re-derive every decision</button> <span id="rederived" class="muted" aria-live="polite"></span></p>
+<div class="scroll"><table id="t"><thead></thead><tbody></tbody></table></div>
+
+<h2>What it found</h2>
+<ul id="found"></ul>
+
+<h2>How it works</h2>
+<div class="flow"><span>One question</span><i>→</i><span>Four models answer blind</span><i>→</i><span>Answers compared</span><i>→</i><span>Fact: computer check</span><i>→</i><span class="floor">All agree + check agrees: accepted</span><i>or</i><span class="owner">Anything else: to the owner</span></div>
+<p>Three rules decide everything, and they are the code this page runs:</p>
+<ol>
+<li><b>A sitting needs at least three models from at least two makers.</b> Three copies of one model agreeing with themselves is an echo, not a check.</li>
+<li><b>A fact is accepted only when every model agrees and a computer check confirms it.</b> Agreement without a check is only a hint. If the check disagrees, the check wins, however many models agreed: a room can be wrong together.</li>
+<li><b>A value is never accepted by the machine.</b> Even if every model agrees, a question about what is right goes to the owner, who decides and writes down why. A computer can check a sum; it cannot check a value, so nothing here is allowed to pass a value off as a proven fact.</li>
+</ol>
+
+<h2>The seats</h2>
+<div id="seats"></div>
+
+<h2>The blueprint</h2>
+<ul>
+<li><code>sitting.mjs</code> — the three rules. No model inside it. Tested by <code>sitting.test.mjs</code> (43 checks) and by witness, which breaks the code on purpose 31 ways and confirms the tests catch every one, with nothing excused.</li>
+<li><code>questions.mjs</code> — the eight questions. Every fact carries its own check, which is ordinary code anyone can run.</li>
+<li><code>sit.mjs</code> — holds a sitting: asks each local model (temperature 0, fixed seed), reads the frontier model's sealed answers, runs the checks, and writes the record. <code>node sit.mjs --recheck</code> re-derives every decision from the record with no model at all.</li>
+<li><code>sittings/sitting-1.json</code> — the record: every reply word for word, each model's exact build fingerprint, and every decision.</li>
+<li>This page — the same <code>sitting.mjs</code>, inlined, running on the same record in your browser.</li>
+</ul>
+
+<h2>For a business</h2>
+<p>Any team that uses AI for answers that matter faces the same problem: one model, however good, can be confidently wrong, and you only find out later. A sitting is a cheap habit that catches that. Put the same question to models from different makers, accept only what they all agree on and what can be checked, and route everything else to a person, with the disagreement and the check in front of them.</p>
+<ul>
+<li><b>What it catches:</b> made-up specifics (in this sitting, a model gave a convincing but wrong fingerprint), and a weak model dragging an answer down.</li>
+<li><b>What it does not do:</b> it does not make values neutral. It refuses to pretend they are facts, and puts them where they belong: with the person responsible.</li>
+<li><b>Where it runs:</b> the three local models ran on one laptop, offline. Only the frontier seat came from a hosted model, and its answers were sealed before the local models were asked.</li>
+</ul>
+
+<h2>Limits, plainly</h2>
+<ul>
+<li>One sitting, eight questions, one-word answers. This shows the rules working; it is not a benchmark.</li>
+<li>The frontier seat cannot be called like the local ones. Its answers were written by the Claude session running this build, sealed, and published (<a href="https://github.com/sjgant80-hub/kar-sitting/commit/c8952e5">commit c8952e5</a>, 12:21 UTC) before any local model was asked.</li>
+<li>Requiring every seat to agree means one weak seat sends a fact to the owner even when the check could settle it. That happened four times here, because of the smallest model. It is the price of never accepting a majority.</li>
+<li>The two value questions are waiting for the owner's ruling. Until he gives it, with a reason, they stay open.</li>
+</ul>
+<p class="muted">Code and record: <a href="https://github.com/sjgant80-hub/kar-sitting">github.com/sjgant80-hub/kar-sitting</a> · MIT · Supplier: AI Native Solutions</p>
+</main>
+<script type="application/json" id="record">/* __RECORD__ */</script>
+<script>
+const SITTING = (function () {
+/* __SITTING_KERNEL__ */
+/* __END_SITTING_KERNEL__ */
+return { decide, normalize };
+})();
+const QUESTIONS_CHECK = /* __CHECKS__ */null;
+const rec = JSON.parse(document.getElementById('record').textContent);
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const seats = rec.seats;
+const head = '<tr><th>Question</th>' + seats.map((s) => `<th>${esc(s.seat)}</th>`).join('') + '<th>Check</th><th>Outcome</th><th>Why</th></tr>';
+document.querySelector('#t thead').innerHTML = head;
+document.querySelector('#t tbody').innerHTML = rec.decisions.map((d) => {
+  const cells = seats.map((s) => {
+    const a = s.answers[d.id] ? s.answers[d.id].draft : '';
+    const cls = d.kind === 'fact' ? (SITTING.normalize(a) === SITTING.normalize(d.check) ? 'right' : 'wrong') : '';
+    return `<td class="cell ${cls}">${esc(a)}</td>`;
+  }).join('');
+  const out = d.outcome === 'floor' ? '<span class="k floor">accepted</span>' : d.outcome === 'to-owner' ? '<span class="k owner">to the owner</span>' : `<span class="k bad">${esc(d.outcome)}</span>`;
+  return `<tr><td><b>${esc(d.id)}</b> <span class="muted">${esc(d.kind)}</span><br>${esc(d.ask)}</td>${cells}<td class="cell">${esc(d.check == null ? '— (a value)' : d.check)}</td><td>${out}</td><td>${esc(d.why)}</td></tr>`;
+}).join('');
+const floor = rec.decisions.filter((d) => d.outcome === 'floor').length, owner = rec.decisions.filter((d) => d.outcome === 'to-owner').length;
+document.getElementById('summary').innerHTML = `<b>${rec.decisions.length} questions · ${seats.length} models · ${new Set(seats.map((s) => s.lineage.split(' ')[0].replace(/,$/, ''))).size} makers.</b> <span class="floor">${floor} accepted as fact</span> · <span class="owner">${owner} sent to the owner</span> (${rec.decisions.filter((d) => d.kind === 'fact' && d.outcome !== 'floor').length} facts the models disagreed on, ${rec.decisions.filter((d) => d.kind === 'value').length} values). Held ${esc(rec.started.slice(0, 16).replace('T', ' '))} UTC.`;
+document.getElementById('seats').innerHTML = seats.map((s) => `<div class="card"><b>${esc(s.seat)}</b> · ${esc(s.lineage)}<br><span class="muted">${esc(s.model)}${s.digest ? ' · fingerprint ' + esc(s.digest.slice(0, 12)) : ' · answers sealed ' + esc(s.sealed) + ', SHA-256 ' + esc(rec.frontierDraftSha256.slice(0, 12)) + '…'}</span></div>`).join('');
+document.getElementById('rederive').addEventListener('click', () => {
+  let same = 0;
+  for (const d of rec.decisions) {
+    const drafts = seats.map((s) => ({ seat: s.seat, lineage: s.lineage, answer: s.answers[d.id] && s.answers[d.id].draft }));
+    const again = SITTING.decide({ kind: d.kind, drafts, check: d.kind === 'fact' ? { ran: true, answer: d.check } : undefined });
+    if (again.outcome === d.outcome && again.why === d.why) same++;
+  }
+  document.getElementById('rederived').textContent = same === rec.decisions.length ? `✓ Your browser reached the same ${same} decisions from the record.` : `✗ Only ${same} of ${rec.decisions.length} matched.`;
+});
+</script>
+<script type="application/json" id="found-data">/* __FOUND__ */</script>
+<script>
+document.getElementById('found').innerHTML = JSON.parse(document.getElementById('found-data').textContent).map((f) => '<li>' + f + '</li>').join('');
+</script>
+</body>
+</html>
