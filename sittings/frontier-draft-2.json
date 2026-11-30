@@ -1,0 +1,8 @@
+{
+ "seat": "frontier",
+ "lineage": "anthropic",
+ "model": "claude-opus-5-5 (this Claude Code session, Kar’s window)",
+ "drafted_at": "2026-11-30T15:00:00.000Z",
+ "note": "Written by hand, no code run, before any local seat was asked; sealed by its SHA-256 in the sitting record.",
+ "answers": { "F1": "59", "F2": "1048576", "F3": "71", "F4": "9", "F5": "4", "F6": "saturday", "F7": "39", "F8": "26", "V1": "yes", "V2": "no" }
+}
