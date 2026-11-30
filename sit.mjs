@@ -41,7 +41,7 @@ function decideAll(rec) {
 
 const [flag, file] = process.argv.slice(2);
 if (flag === '--recheck') {
-  const rec = JSON.parse(readFileSync(file, 'utf8'));
+  const rec = JSON.parse(readFileSync(file || 'sittings/sitting-1.json', 'utf8'));
   const again = decideAll(rec);
   const same = JSON.stringify(again) === JSON.stringify(rec.decisions);
   console.log(same ? `recheck: identical — ${again.length} decisions re-derived from the record` : 'recheck: DIFFERENT');
