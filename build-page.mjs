@@ -3,6 +3,7 @@
 // build stops. The page cannot claim what the sitting did not show.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
+import { table } from './seats.mjs';
 
 const rec = JSON.parse(readFileSync('sittings/sitting-1.json', 'utf8'));
 const seat = (name) => rec.seats.find((s) => s.seat === name);
@@ -37,6 +38,10 @@ const kernel = readFileSync('sitting.mjs', 'utf8').replace(/^export default[\s\S
 let html = readFileSync('page.src.html', 'utf8');
 const put = (marker, value) => { if (!html.includes(marker)) throw new Error('missing ' + marker); html = html.replace(marker, () => value); };
 put('/* __SITTING_KERNEL__ */', '/* __SITTING_KERNEL__ */\n' + kernel);
+const seatsTable = table([rec]);
+if (!seatsTable.ok) throw new Error('seats: ' + seatsTable.why);
+const escH = (s) => String(s).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+put('<!-- __SEATS__ -->', seatsTable.seats.map((s) => '<tr><td>' + escH(s.seat) + '</td><td>' + s.right + ' of ' + s.asked + '</td><td>' + escH(s.standing) + ': ' + escH(s.why) + '</td></tr>').join(''));
 put('/* __RECORD__ */', JSON.stringify(rec).replace(/</g, '\\u003c'));
 put('/* __FOUND__ */', JSON.stringify(FOUND.map(([s]) => s)).replace(/</g, '\\u003c'));
 put('const QUESTIONS_CHECK = /* __CHECKS__ */null;\n', '');

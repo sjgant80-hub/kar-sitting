@@ -9,11 +9,14 @@ jobs:
         with: { node-version: '20' }
       - name: proof-of-play — the rules of a sitting
         run: node sitting.test.mjs
+      - name: proof-of-play — a seat is earned from the record
+        run: node seats.test.mjs
       # Pinned. An unpinned gate is a gate somebody else can change.
       - name: witness — try to break the tests
         run: |
           git clone --depth 1 --branch v0.2 https://github.com/sjgant80-hub/witness.git /tmp/witness
           node /tmp/witness/witness.mjs mutate sitting.mjs --cap 400 --test "node sitting.test.mjs"
+          node /tmp/witness/witness.mjs mutate seats.mjs --cap 400 --test "node seats.test.mjs"
       - name: every decision re-derives from the record, with no model
         run: node sit.mjs --recheck sittings/sitting-1.json
       - name: the page matches the kernel and the record, and every finding holds

@@ -74,6 +74,16 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:14px}
 <li><b>Where it runs:</b> the three local models ran on one laptop, offline. Only the frontier seat came from a hosted model, and its answers were sealed before the local models were asked.</li>
 </ul>
 
+<h2 id="seats">A seat is earned from the record</h2>
+<p>Every sitting adds to each model's record: how many checked facts it was asked, and how many it got right. Values never count, because a value has no right answer. The record decides who is asked next time:</p>
+<ul>
+<li><b>Earned:</b> right on at least 9 in 10, over at least 12 checked facts.</li>
+<li><b>Stood down:</b> right on half or fewer, over at least 12. That model is not asked again until a new version of it arrives.</li>
+<li><b>Too few:</b> fewer than 12 checked facts on record. Nothing is said yet.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th>Seat</th><th>Checked facts right</th><th>Standing</th></tr></thead><tbody><!-- __SEATS__ --></tbody></table></div>
+<p class="muted">A new version of a model starts a new record, because the old score belongs to the old weights. Standing never changes the rules above: three seats, two makers, and a code check on every fact.</p>
+
 <h2>Limits, plainly</h2>
 <ul>
 <li>One sitting, eight questions, one-word answers. This shows the rules working; it is not a benchmark.</li>

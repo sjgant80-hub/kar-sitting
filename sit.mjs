@@ -2,9 +2,10 @@
 // the frontier seat's sealed draft, runs every fact's check, and lets sitting.mjs decide. Writes the record.
 //   node sit.mjs <out.json>            hold the sitting (needs Ollama)
 //   node sit.mjs --recheck <rec.json>  re-run the checks and the decisions from a record, no model needed
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { decide } from './sitting.mjs';
+import { table, mayAsk } from './seats.mjs';
 // a sitting's number picks its questions, its sealed frontier draft and its seats. Sitting 1 is unchanged.
 const argv = process.argv.slice(2);
 const N = Number((argv.find((a) => /^--sitting=\d+$/.test(a)) || '--sitting=1').split('=')[1]);
@@ -61,10 +62,17 @@ const out = flag;
 const frontierRaw = readFileSync(FRONTIER);
 const frontier = JSON.parse(frontierRaw);
 const rec = { sitting: N, started: new Date().toISOString(), system: SYSTEM, options: { temperature: 0, seed: 7, num_predict: 40 },
-  frontierDraftSha256: sha(frontierRaw), seats: [] };
+  frontierDraftSha256: sha(frontierRaw), seats: [], stoodDown: [] };
+// a seat is earned from the record (seats.mjs): every earlier sitting's checked facts, added up per version of each model
+const earlier = readdirSync('sittings').filter((f) => /^sitting-\d+\.json$/.test(f) && f !== `sitting-${N}.json`).sort().map((f) => JSON.parse(readFileSync('sittings/' + f, 'utf8')));
+const standings = table(earlier);
+if (!standings.ok) throw new Error('the earlier records cannot be read: ' + standings.why);
 for (const s of LOCAL_SEATS) {
   const digest = await digestOf(s.model);
   if (!digest) { console.log(`seat ${s.seat}: ${s.model} is not installed — it does not sit`); continue; }
+  const may = mayAsk(standings.seats, s.seat, s.model, digest);
+  console.log(may.why);
+  if (!may.ask) { rec.stoodDown.push({ seat: s.seat, model: s.model, digest, why: may.why }); continue; }
   const answers = {};
   for (const q of QUESTIONS) {
     const t = Date.now(); const reply = await ask(s.model, q.ask);
